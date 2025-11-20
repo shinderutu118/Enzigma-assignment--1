@@ -1,0 +1,66 @@
+<div class="task-container">
+  <div class="header">
+    <h3>Tasks</h3>
+    <button class="new-btn" (click)="addTask()">+ New Task</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th class="left">Assigned To</th>
+          <th class="center">Status</th>
+          <th class="center">Due Date</th>
+          <th class="center">Priority</th>
+          <th class="left">Comments</th>
+          <th class="right"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td class="left">{{ task.assignedTo }}</td>
+          <td class="center">{{ task.status }}</td>
+          <td class="center">{{ task.dueDate | date:'dd/MM/yyyy' }}</td>
+          <td class="center">{{ task.priority }}</td>
+          <td class="left">{{ task.comments }}</td>
+
+          <td class="dropdown right">
+            <button class="more-btn" (click)="toggleDropdown(task.id, $event)">⋮</button>
+
+            <ul *ngIf="openDropdown === task.id" class="menu">
+              <li (click)="editTask(task.id, $event)">✏ Edit</li>
+              <li (click)="openDeleteModal(task.id, $event)">🗑 Delete</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+<!-- TASK FORM MODAL -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal-window">
+    <app-task-form
+      [task]="selectedTask"
+      (save)="saveTask($event)"
+      (close)="closeModal()">
+    </app-task-form>
+  </div>
+</div>
+
+
+<!-- DELETE POPUP -->
+<div class="modal-backdrop" *ngIf="deleteModal">
+  <div >
+
+    <app-delete-confirm
+      (confirm)="confirmDelete()"
+      (close)="deleteModal = false">
+    </app-delete-confirm>
+
+  </div>
+</div>

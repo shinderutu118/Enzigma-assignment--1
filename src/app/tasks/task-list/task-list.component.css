@@ -1,0 +1,240 @@
+.task-container {
+  border: 1px solid #ddd;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+}
+.task-container{
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  max-width: 1200px;         /* change to suit layout */
+  margin: 16px auto;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 12px;
+}
+.header h3{
+  margin:0;
+  font-size:1.25rem;
+}
+.new-btn{
+  background:#f5c542;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* table wrapper for responsive horizontal scroll */
+.table-wrap{
+  overflow-x:auto;
+}
+
+/* core table styling */
+.tasks-table{
+  width:100%;
+  border-collapse: collapse;
+  min-width: 900px; /* ensure columns don't collapse too narrow — tweak as needed */
+}
+
+.tasks-table thead th{
+  font-weight:700;
+  padding:18px 12px;
+  border-bottom:1px solid #eee;
+  white-space:nowrap; /* keep header text on one line */
+  font-size:0.95rem;
+}
+
+.tasks-table tbody td{
+  padding:18px 12px;
+  border-bottom:1px solid #f2f2f2;
+  vertical-align: middle; /* center cells vertically */
+  font-size:0.95rem;
+  white-space:nowrap; /* prevents wrapping; change if you want wrap */
+}
+
+/* alignment helpers */
+.left { text-align: left; }
+.center { text-align: center; }
+.right { text-align: right; }
+
+/* dropdown cell — keep relative so menu can be absolute inside */
+td.dropdown {
+  position: relative;
+  width: 48px; /* keeps a small clickable area on right */
+}
+
+/* more button */
+.more-btn{
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-size:18px;
+  padding:6px 8px;
+}
+
+/* popup menu */
+.menu{
+  position: absolute;
+  right: 8px;
+  top: 36px;
+  list-style:none;
+  margin:0;
+  padding:8px 0;
+  background:#fff;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  min-width:140px;
+  z-index:100;
+}
+.menu li{
+  padding:8px 12px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.menu li:hover{
+  background:#f7f7f7;
+}
+
+/* smaller screens: allow wrapping and reduce paddings */
+@media (max-width:720px){
+  .tasks-table thead th, .tasks-table tbody td {
+    padding:12px 8px;
+    font-size:0.9rem;
+  }
+  .tasks-table { min-width: 700px; }
+}
+td.dropdown.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  padding-right: 8px; /* optional */
+}
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 120px;
+  z-index: 999;
+}
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 120px;
+  z-index: 999;
+
+  text-align: center; /* Center text inside menu */
+}
+
+.menu li {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.menu li:hover {
+  background: #f2f2f2; /* optional hover effect */
+}
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.new-btn {
+  padding: 8px 16px;
+  background: #e6c345;
+  border: none;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.more-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 25px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  width: 110px;
+  border-radius: 6px;
+  padding: 5px 0;
+  z-index: 10;
+}
+
+.menu li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.menu li:hover {
+  background: #f3f3f3;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-window {
+  background: #fff;
+  padding: 25px;
+  width: 500px;
+  border-radius: 10px;
+}
+
+.modal-window.small {
+  width: 350px;
+}

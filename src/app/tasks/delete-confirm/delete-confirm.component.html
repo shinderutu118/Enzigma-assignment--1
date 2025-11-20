@@ -1,0 +1,20 @@
+<div class="delete-container">
+  
+  <!-- Header -->
+  <div class="header">
+    <span>Delete</span>
+    <button class="close-btn" (click)="close.emit()">✕</button>
+  </div>
+
+  <!-- Message -->
+  <div class="content">
+    <p>Do you want to delete task ?</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="no-btn" (click)="close.emit()">No</button>
+    <button class="yes-btn" (click)="confirm.emit()">Yes</button>
+  </div>
+
+</div>

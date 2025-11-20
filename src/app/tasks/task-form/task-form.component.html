@@ -1,0 +1,59 @@
+<div class="modal-header">
+  <h2>{{ isEdit ? 'Edit Task' : 'New Task' }}</h2>
+  <button class="close-btn" (click)="closeModal()">✕</button>
+</div>
+
+<div class="form-grid">
+
+  <!-- Assigned To -->
+  <div class="form-group">
+    <label>Assigned To <span class="required">*</span></label>
+    <select [(ngModel)]="formData.assignedTo">
+      <option value="">Select User</option>
+      <option>User 1</option>
+      <option>User 2</option>
+      <option>User 3</option>
+    </select>
+  </div>
+
+  <!-- Status -->
+  <div class="form-group">
+    <label>Status <span class="required">*</span></label>
+    <select [(ngModel)]="formData.status">
+      <option>Not Started</option>
+      <option>In Progress</option>
+      <option>Completed</option>
+    </select>
+  </div>
+
+  <!-- Due Date -->
+  <div class="form-group">
+    <label>Due Date</label>
+    <input type="date" [(ngModel)]="formData.dueDate">
+  </div>
+
+  <!-- Priority -->
+  <div class="form-group">
+    <label>Priority <span class="required">*</span></label>
+    <select [(ngModel)]="formData.priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+  </div>
+
+</div>
+
+<!-- Description -->
+<div class="form-group full-width">
+  <label>Description</label>
+  <textarea rows="4" [(ngModel)]="formData.comments"></textarea>
+</div>
+
+<!-- Buttons -->
+<div class="action-buttons">
+  <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+  <button class="save-btn" (click)="submitForm()">
+    {{ isEdit ? 'Update' : 'Save' }}
+  </button>
+</div>
